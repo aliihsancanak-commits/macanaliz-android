@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b120e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <title>MacAnaliz — Profesyonel Maç Analiz Stüdyosu</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark">MA</span>
+      <div>
+        <strong>MacAnaliz <span class="ver-pill">PRO</span></strong>
+        <small>Futbol & Basketbol · İstatistik, Simülasyon & Canlı Takip</small>
+      </div>
+    </div>
+    <div class="datebar">
+      <div class="date-group">
+        <button id="prev" type="button" aria-label="Önceki gün" title="Önceki gün (←)">←</button>
+        <input id="day" type="date">
+        <button id="next" type="button" aria-label="Sonraki gün" title="Sonraki gün (→)">→</button>
+        <button id="today" type="button">Bugün</button>
+      </div>
+      <div class="tool-group">
+        <button id="refresh" type="button" title="Önbelleği temizle ve yenile">↻</button>
+        <button id="sound-toggle" type="button" title="Canlı gol bildirim sesi">🔔</button>
+        <button id="notify-toggle" type="button" title="Windows masaüstü bildirimleri">🖥️</button>
+        <button id="theme-toggle" type="button" title="Açık / Koyu tema">☀️</button>
+        <button id="accent-toggle" type="button" title="Vurgu rengini değiştir (Lime / Mavi / Altın / Mor)">🎨</button>
+        <button id="compact-toggle" type="button" title="Kompakt / Geniş görünüm">▤</button>
+        <button id="cmd-open" type="button" class="cmd-trigger" title="Hızlı arama ve komut paleti (Ctrl+K)">⌘ Ara <kbd>Ctrl+K</kbd></button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input id="find" type="search" placeholder="Takım veya lig ara…">
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <div class="sport-switch">
+        <button id="sport-soccer" class="sport-btn active" type="button">⚽ Futbol</button>
+        <button id="sport-basketball" class="sport-btn" type="button">🏀 Basketbol</button>
+      </div>
+
+      <button id="btn-highlights" class="nav-hero" type="button">
+        <span>⭐ Günün 10 Maçı</span>
+        <small>En net 10 istatistiksel öneri</small>
+      </button>
+
+      <div class="nav-grid">
+        <button id="btn-groups" class="nav-tile" type="button"><span>🎯</span><b>Tahmin Filtresi</b></button>
+        <button id="btn-live" class="nav-tile live-nav" type="button"><span>🔴</span><b>Canlı Merkez</b></button>
+        <button id="btn-standings" class="nav-tile" type="button"><span>🏆</span><b>Puan Durumu</b></button>
+        <button id="btn-vs" class="nav-tile" type="button"><span>⚔️</span><b>VS Stüdyo</b></button>
+        <button id="btn-compare" class="nav-tile" type="button"><span>⚖️</span><b>Kıyasla <em id="cmp-count" class="tile-badge">0</em></b></button>
+        <button id="btn-basket" class="nav-tile" type="button"><span>📊</span><b>Sepet <em id="basket-count" class="tile-badge">0</em></b></button>
+        <button id="btn-week" class="nav-tile" type="button"><span>📅</span><b>7 Gün Takvim</b></button>
+        <button id="btn-notes" class="nav-tile" type="button"><span>📝</span><b>Not & Yedek</b></button>
+      </div>
+
+      <div id="accuracy-box" class="accuracy-box"></div>
+
+      <div class="aside-sep">Ligler</div>
+      <input id="league-find" class="league-search" type="search" placeholder="Lig ara…">
+      <button id="popular" class="league active" type="button">Bugün, popüler ligler</button>
+      <div id="leagues"></div>
+    </aside>
+
+    <main id="main">
+      <p class="muted">Maçlar yükleniyor…</p>
+    </main>
+  </div>
+
+    <footer id="bottom-dock" class="bottom-dock" aria-label="Alt kontrol çubuğu">
+    <div class="dock-group">
+      <button id="dock-back" class="dock-btn" type="button" title="Önceki ekran (Alt+←)" disabled>← Geri</button>
+      <button id="dock-forward" class="dock-btn" type="button" title="Sonraki ekran (Alt+→)" disabled>İleri →</button>
+      <button id="dock-home" class="dock-btn" type="button" title="Ana maç listesine dön (ESC)">🏠 Ana Sayfa</button>
+    </div>
+
+    <div class="dock-group dock-center">
+      <button id="dock-top10" class="dock-btn" type="button" title="Günün En İyi 10 Maçı">⭐ 10 Maç</button>
+      <button id="dock-surprise" class="dock-btn dock-surp" type="button" title="Günün Sürpriz Laboratuvarı">⚡ Sürpriz Lab</button>
+      <button id="dock-groups" class="dock-btn" type="button" title="Başlamamış Maçlar Tahmin Filtresi">🎯 Filtre</button>
+      <button id="dock-live" class="dock-btn" type="button" title="Canlı Maç Merkezi">🔴 Canlı</button>
+      <button id="dock-basket" class="dock-btn" type="button" title="Senaryo Sepeti">📊 Sepet <span id="dock-basket-count" class="tile-badge">0</span></button>
+      <button id="dock-karne" class="dock-btn" type="button" title="Detaylı Tahmin Karnesi">📈 Karne</button>
+      <button id="dock-mobile" class="dock-btn" type="button" title="Android Telefondan Aç">📱 Telefon</button>
+    </div>
+
+    <div class="dock-group dock-right">
+      <span id="dock-status" class="dock-status">Maç Listesi</span>
+      <button id="dock-prev-day" class="dock-btn icon-only" type="button" title="Önceki gün">◀</button>
+      <button id="dock-today" class="dock-btn" type="button" title="Bugüne dön">Bugün</button>
+      <button id="dock-next-day" class="dock-btn icon-only" type="button" title="Sonraki gün">▶</button>
+      <button id="dock-refresh" class="dock-btn icon-only" type="button" title="Verileri yenile">↻</button>
+      <button id="dock-top" class="dock-btn" type="button" title="Sayfanın en üstüne çık">↑ Yukarı</button>
+    </div>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-modal="true">
+    <div class="cmd-card">
+      <input id="cmd-input" type="search" placeholder="Lig, takım veya ekran ara… (ESC ile kapat)">
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
